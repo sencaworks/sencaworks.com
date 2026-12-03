@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Doanh thu của tôi thì phải làm gì? Hộ kinh doanh 2026</title>
+<meta name="description" content="Nhập tiền bán hàng cả năm của hộ kinh doanh, biết có phải nộp thuế không, khai mẫu nào, hạn nào, có cần hoá đơn điện tử không.">
+<meta property="og:site_name" content="Senca Works">
+<meta property="og:title" content="Doanh thu của tôi thì phải làm gì? Hộ kinh doanh 2026">
+<meta property="og:description" content="Nhập tiền bán hàng cả năm của hộ kinh doanh, biết có phải nộp thuế không, khai mẫu nào, hạn nào, có cần hoá đơn điện tử không.">
+<meta property="og:image" content="https://sencaworks.com/assets/logo-512.png">
+<link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+<link rel="apple-touch-icon" href="../assets/logo-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua menu</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="30" height="30">Senca Works</a>
+  <nav aria-label="Menu chính"><ul class="nav"><li><a href="../">Trang chủ</a></li><li><a href="../cam-nang/">Cẩm nang</a></li><li><a href="../thue/" aria-current="page">Công cụ thuế</a></li><li><a href="../thue/so-ke-toan/">Bộ sổ</a></li><li><a href="../lien-he.html">Liên hệ</a></li></ul></nav>
+</div></header>
+<main id="main">
+<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="../">Trang chủ</a> / Công cụ thuế</nav></div>
+<section class="hero"><div class="wrap prose">
+  <h1>Cả năm bạn bán được bao nhiêu? Nhập vào đây, bạn sẽ biết phải làm gì.</h1>
+  <p class="lead">Không cần đăng nhập. Chúng tôi không lưu số bạn gõ. Cập nhật theo luật ngày <span id="checked"></span>.</p>
+</div></section>
+<section style="padding-top:8px"><div class="wrap prose">
+  <div class="formbox">
+    <p style="margin:0 0 4px"><b>Tiền bán hàng cả năm.</b> Cộng cả cửa hàng, Shopee, TikTok, chuyển khoản, tiền mặt. Trừ phần giảm giá và hàng khách trả lại.</p>
+    <div id="rows"></div>
+    <div class="actions"><button type="button" class="btn" id="go">Xem kết quả</button><button type="button" class="btn alt" id="add">+ Thêm loại hàng khác</button></div>
+  </div>
+  <div id="out" class="res" hidden aria-live="polite"></div>
+  <div class="warn"><p><b>Không phải tư vấn thuế.</b> Kết quả để bạn hiểu. Luật có thể đổi, hãy đối chiếu văn bản hiện hành hoặc hỏi kế toán, cơ quan thuế trước khi khai.</p></div>
+  <h2 style="margin-top:1.6em">Ba bước</h2>
+  <ol class="steps"><li><b>Nhập doanh thu cả năm.</b> Bán nhiều loại hàng thì bấm "Thêm loại hàng khác".</li><li><b>Đọc kết quả và mẫu cần dùng.</b></li><li><b>Tải mẫu ở cổng thuế điện tử,</b> hoặc xem bộ sổ nếu bạn cần chỗ ghi chép.</li></ol>
+  <div class="note"><p>Bạn bán hơn 1 tỷ và chưa có chỗ ghi sổ? <a href="so-ke-toan/">Xem bộ sổ làm sẵn</a>.</p></div>
+</div></section>
+<script id="rates" type="application/json">{"checked_on": "2026-12-02", "threshold_vnd": 1000000000, "tier_vnd": {"tncn_b_15_to": 3000000000, "tncn_b_17_to": 50000000000, "monthly_gtgt_above": 50000000000}, "tncn_b_rates": {"to_3b": 0.15, "to_50b": 0.17, "above_50b": 0.2}, "sectors": [{"id": "hang_hoa", "label": "Bán hàng hoá (bán lẻ, bán buôn, bán online)", "gtgt": 0.01, "tncn_a": 0.005}, {"id": "dich_vu", "label": "Dịch vụ, xây dựng không bao thầu vật liệu", "gtgt": 0.05, "tncn_a": 0.02}, {"id": "thue_ts", "label": "Cho thuê tài sản, đại lý bảo hiểm, xổ số, đa cấp", "gtgt": 0.05, "tncn_a": 0.05}, {"id": "san_xuat", "label": "Sản xuất, vận tải, dịch vụ gắn hàng hoá, xây dựng có bao thầu", "gtgt": 0.03, "tncn_a": 0.015}, {"id": "khac", "label": "Hoạt động kinh doanh khác", "gtgt": 0.02, "tncn_a": 0.01}, {"id": "noi_dung_so", "label": "Nội dung số (game, phim, nhạc, quảng cáo số)", "gtgt": 0, "tncn_a": 0.05}]}</script>
+<script>
+(function(){
+"use strict";
+var R=JSON.parse(document.getElementById("rates").textContent);
+var T=R.threshold_vnd;
+function fmt(n){return Math.round(n).toLocaleString("vi-VN")+" đ";}
+function pct(x){return (x*100).toLocaleString("vi-VN",{maximumFractionDigits:2})+"%";}
+function num(s){var v=String(s||"").replace(/[^\d]/g,"");return v?parseInt(v,10):0;}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+document.getElementById("checked").textContent=R.checked_on.split("-").reverse().join("/");
+var rowsEl=document.getElementById("rows"),count=0;
+function addRow(){
+  var i=count++;
+  var d=document.createElement("div");d.className="sec";
+  var opts=R.sectors.map(function(s){return '<option value="'+s.id+'">'+esc(s.label)+'</option>';}).join("");
+  d.innerHTML='<div class="row"><div><label for="rev'+i+'">Tiền bán hàng (đồng)</label><input class="rev" id="rev'+i+'" type="text" inputmode="numeric" placeholder="vd 1.500.000.000" autocomplete="off"></div>'+
+    '<div><label for="sec'+i+'">Bạn bán loại hàng nào</label><select class="sel" id="sec'+i+'">'+opts+'</select></div></div>';
+  rowsEl.appendChild(d);
+  d.querySelector(".rev").addEventListener("input",function(e){var v=num(e.target.value);e.target.value=v?v.toLocaleString("vi-VN"):"";});
+}
+addRow();
+document.getElementById("add").onclick=addRow;
+
+function compute(rows,cost){
+  var total=rows.reduce(function(a,r){return a+r.rev;},0);
+  var o={total:total,cost:cost,rows:rows};
+  o.hddt=total>T;
+  o.gtgt=0;
+  if(total>T){
+    rows.forEach(function(r){r.gtgt=r.rev*r.s.gtgt;o.gtgt+=r.gtgt;});
+  }
+  // Cách 1: trừ tối đa T, ưu tiên ngành thuế suất cao nhất (ND 68 Đ4.3: chọn phương án có lợi nhất)
+  o.a=null;
+  if(total>T && total<=R.tier_vnd.tncn_b_15_to){
+    var left=T,a=0,sorted=rows.slice().sort(function(x,y){return y.s.tncn_a-x.s.tncn_a;});
+    sorted.forEach(function(r){var ded=Math.min(left,r.rev);left-=ded;a+=(r.rev-ded)*r.s.tncn_a;});
+    o.a=a;
+  }
+  o.bRate=total<=R.tier_vnd.tncn_b_15_to?R.tncn_b_rates.to_3b:(total<=R.tier_vnd.tncn_b_17_to?R.tncn_b_rates.to_50b:R.tncn_b_rates.above_50b);
+  o.b=total>T?Math.max(0,total-cost)*o.bRate:null;
+  return o;
+}
+window.__compute=compute;
+function band(t){
+  if(t<=T)return {n:"Nhóm 1 — doanh thu ≤ 1 tỷ",c:"ok"};
+  if(t<=R.tier_vnd.tncn_b_15_to)return {n:"Nhóm 2 — trên 1 tỷ đến 3 tỷ",c:"warn"};
+  if(t<=R.tier_vnd.tncn_b_17_to)return {n:"Nhóm 3 — trên 3 tỷ đến 50 tỷ",c:"warn"};
+  return {n:"Nhóm 4 — trên 50 tỷ",c:"warn"};
+}
+function renderDetail(o){
+  var b=band(o.total),h="";
+  if(o.total<=0){return h;}
+  if(o.total<=T){
+    h+='<div class="note"><b>Không phải nộp thuế GTGT và TNCN</b> <span class="cite">(ND 68 Đ3.1, Đ4.1, sửa bởi ND 141 Đ1.1)</span>.<br>Phải <b>thông báo doanh thu thực tế</b> cho cơ quan thuế chậm nhất <b>31/01 năm sau</b> <span class="cite">(Đ8.1.a)</span>. Nếu trong năm doanh thu vượt 1 tỷ: khai nộp theo quý từ quý vượt.</div>';
+    h+='<div class="note"><b>Mẫu:</b> 01/TKN-CNKD (thông báo doanh thu thực tế, hộ không chịu GTGT/không nộp TNCN) <span class="cite">(TT 18/2026/TT-BTC Đ3-4)</span>. Cả năm 2026: hạn <b>31/01/2027</b>. Tải mẫu từ cổng thuế điện tử.</div>';
+    h+='<div class="note"><b>Hoá đơn điện tử:</b> Hoá đơn với hộ ≤ 1 tỷ: quy định chưa thống nhất (NĐ 254/2026 Điều 6 khoản 1 điểm c, d); một số ngành bán lẻ/ăn uống/dịch vụ có thể phải dùng hoá đơn máy tính tiền — hỏi chi cục thuế quản lý. <span class="cite">(ND 68 Đ8.5.b sau ND 141 ghi "đăng ký khi có nhu cầu"; NĐ 254/2026 Đ6.1.c, d)</span>. Nếu năm nay vượt 1 tỷ, phải áp dụng HĐĐT và đăng ký trong 30 ngày kể từ ngày cuối kỳ tính thuế có doanh thu lũy kế vượt 1 tỷ <span class="cite">(Đ8.5.c)</span>.</div>';
+    h+='<div class="note w">Đã bị sàn TMĐT khấu trừ thuế mà doanh thu thực cả năm ≤ 1 tỷ: làm thủ tục bù trừ/hoàn thuế <span class="cite">(Đ12.1, Đ12.2)</span>.</div>';
+    return h;
+  }
+  h+='<div class="note w"><b>GTGT:</b> doanh thu năm trên 1 tỷ chịu GTGT theo phương pháp tỷ lệ % × doanh thu <span class="cite">(ND 68 Đ3.2)</span>. Tỷ lệ % theo ngành tra ở Luật GTGT 48/2024 và Phụ lục I TT 69/2025/TT-BTC; máy tính chưa tính số này.</div>';
+  h+='<div class="note w"><b>Thuế TNCN và GTGT:</b> doanh thu trên 1 tỷ nộp GTGT (tỷ lệ % × doanh thu) và TNCN. TNCN có hai phương pháp: thuế suất × doanh thu tính thuế (chỉ khi doanh thu năm đến 3 tỷ) hoặc thu nhập tính thuế × thuế suất (bắt buộc khi trên 3 tỷ; chọn thì giữ 2 năm liên tục) <span class="cite">(ND 68 Đ3.2, Đ4.5)</span>. Máy tính <b>chưa hiển thị tỷ lệ và số thuế</b> cho đến khi được kiểm duyệt thêm; tra Luật TNCN 109/2025 Điều 7 và Luật GTGT 48/2024.</div>';
+  h+='<div class="note"><b>Hoá đơn điện tử: BẮT BUỘC</b> — HĐĐT có mã của cơ quan thuế hoặc từ máy tính tiền kết nối dữ liệu <span class="cite">(ND 68 Đ8.5.a sau ND 141 Đ1.2)</span>. Đăng ký trong 30 ngày kể từ ngày cuối kỳ tính thuế có doanh thu lũy kế vượt 1 tỷ (Đ8.5.c).</div>';
+  h+='<div class="note"><b>Mẫu:</b> 01/CNKD (hộ nộp TNCN theo thuế suất × doanh thu: tờ khai GTGT + TNCN); <b>02/CNKD-TNCN-QTT</b> quyết toán TNCN năm (phương pháp thu nhập tính thuế) <span class="cite">(TT 18/2026/TT-BTC Đ3-4)</span>. Tải mẫu từ cổng thuế điện tử.</div>';
+  var m=o.total>R.tier_vnd.monthly_gtgt_above;
+  h+='<div class="note"><b>Kỳ khai:</b> '+(m?'GTGT khai <b>theo tháng</b> (doanh thu > 50 tỷ), hạn ngày 20 tháng sau':'khai <b>theo quý</b>, hạn ngày cuối của tháng đầu quý sau (Q1 → 30/04, Q2 → 31/07, Q3 → 31/10, Q4 → 31/01)')+' <span class="cite">(Đ8.3, Đ10)</span>.<br>Cách 2: tạm nộp TNCN theo quý = thuế suất × doanh thu quý; <b>quyết toán TNCN năm hạn 31/03 năm sau</b> <span class="cite">(Đ8.3.c, Đ10.2.b)</span>. Khai điện tử (Đ8.4.a).</div>';
+  h+='<div class="note w">Sàn TMĐT có chức năng đặt hàng và thanh toán khấu trừ, khai và nộp thay thuế cho từng giao dịch (ND 68 Đ11.1). Hộ chỉ bán trên sàn hoặc vừa bán tại cửa hàng vừa bán trên sàn mà doanh thu năm tổng hợp trên 3 tỷ, hoặc trên 1 tỷ và chọn TNCN theo thu nhập tính thuế × thuế suất: tổng hợp doanh thu để quyết toán TNCN năm; TNCN sàn đã khấu trừ được trừ khi xác định số phải nộp (Đ11.3). Thông báo cho cơ quan thuế các tài khoản ngân hàng, ví điện tử liên quan đến kinh doanh (Đ13.4).</div>';
+  return h;
+}
+function render(o){
+  var b=band(o.total);
+  if(o.total<=0){return '<p class="note w">Nhập tiền bán hàng để xem kết quả.</p>';}
+  var h='<h2>Kết quả</h2><p><span class="badge '+(b.c==="ok"?"":"warn")+'">'+b.n+'</span> &nbsp; Tổng tiền bán: <b>'+fmt(o.total)+'</b></p>',lead,inv='';
+  if(o.total<=T){
+    lead="Bạn chưa phải nộp thuế giá trị gia tăng và thuế thu nhập cá nhân. Nhưng bạn phải báo doanh thu cho cơ quan thuế trước 31/01 năm sau. Với năm 2026 là 31/01/2027. Mẫu dùng là 01/TKN-CNKD.";
+    inv='<p><b>Hoá đơn:</b> Chỗ này luật chưa nói thống nhất. Hai văn bản hơi khác nhau, và một số ngành bán lẻ, ăn uống, dịch vụ có thể phải dùng hoá đơn từ máy tính tiền. Bạn nên hỏi chi cục thuế nơi đăng ký kinh doanh.</p>';
+  }else if(o.total<=R.tier_vnd.tncn_b_15_to){
+    lead="Bạn phải nộp thuế và khai theo quý, hạn là ngày cuối của tháng đầu quý sau. Bạn phải dùng hoá đơn điện tử. Mẫu tờ khai là 01/CNKD.";
+  }else if(o.total<=R.tier_vnd.monthly_gtgt_above){
+    lead="Bạn nộp thuế và khai theo quý (đến 50 tỷ), dùng hoá đơn điện tử. Thuế thu nhập tính theo tiền lãi (tiền bán trừ tiền chi) nên cần giữ hoá đơn đầu vào. Cuối năm quyết toán bằng mẫu 02/CNKD-TNCN-QTT, hạn 31/03.";
+  }else{
+    lead="Bạn nộp thuế, dùng hoá đơn điện tử. Thuế giá trị gia tăng phải khai theo tháng, hạn ngày 20 tháng sau, vì bạn bán trên 50 tỷ. Thuế thu nhập tính theo tiền lãi (tiền bán trừ tiền chi) nên cần giữ hoá đơn đầu vào. Cuối năm quyết toán bằng mẫu 02/CNKD-TNCN-QTT, hạn 31/03.";
+  }
+  h+='<p class="lead">'+lead+'</p>'+inv;
+  if(o.total>T){h+='<div class="actions"><a class="btn" href="so-ke-toan/">Xem bộ sổ ghi chép, 149.000đ</a></div>';}
+  h+='<p class="small">Đây là gợi ý để bạn hiểu. Không phải tư vấn thuế. Cần chắc thì hỏi kế toán hoặc cơ quan thuế.</p>';
+  h+='<details><summary>Xem căn cứ và chi tiết</summary><div>'+renderDetail(o)+'</div></details>';
+  return h;
+}
+document.getElementById("go").onclick=function(){
+  var rows=[].slice.call(document.querySelectorAll("#rows .sec")).map(function(d){
+    var id=d.querySelector(".sel").value;
+    return {rev:num(d.querySelector(".rev").value),s:R.sectors.filter(function(s){return s.id===id;})[0]};
+  }).filter(function(r){return r.rev>0;});
+  var o=compute(rows,0);
+  var out=document.getElementById("out");out.hidden=false;out.innerHTML=render(o);
+  out.scrollIntoView({behavior:"smooth",block:"start"});
+};
+})();
+</script><div class="wrap"><aside class="next" aria-labelledby="nx"><h2 id="nx">Bước tiếp theo</h2><ul><li><a href="../thue/gioi-han-1-ty.html">Bán dưới 1 tỷ một năm: việc phải làm</a><span>Báo doanh thu trước 31/01/2027, và nếu lỡ nộp thuế thì xin lại thế nào.</span></li><li><a href="../thue/so-ke-toan/">Bộ sổ ghi chép bán hàng, 149.000đ</a><span>Nếu bạn bán hơn 1 tỷ và cần chỗ ghi sổ theo mẫu của Bộ Tài chính.</span></li><li><a href="https://buy.polar.sh/polar_cl_BfiYVupuLQs4Vh6OepUKwDoyzNLPXW6xbXNvB4R2Pqd">Tờ giải thích luật 5 trang, 59.000đ</a><span>Bản sớm, chưa có kế toán kiểm. Thanh toán qua Polar, nhận file qua email.</span></li><li><a href="../thue/cho-ban-day-du.html">Báo cho tôi khi hướng dẫn kê khai xong</a><span>Để lại email, chúng tôi báo khi xong.</span></li></ul></aside></div>
+</main>
+<footer class="foot"><div class="wrap">
+  <p>Mọi quy trình được đối chiếu với văn bản pháp luật hiện hành, có trích dẫn Điều/khoản và đường dẫn tới bản của cơ quan nhà nước.</p>
+  <p>Thông tin tham khảo, không thay thế tư vấn thuế/kế toán. Người dùng tự chịu trách nhiệm khi kê khai.</p>
+  <p>Hỗ trợ: <a href="mailto:hello@sencaworks.com">hello@sencaworks.com</a>. © Senca Works.</p>
+  <nav aria-label="Chân trang"><a href="../">Trang chủ</a><a href="../cam-nang/">Cẩm nang</a><a href="../thue/">Công cụ thuế</a><a href="../thue/so-ke-toan/">Bộ sổ</a><a href="../thue/gioi-han-1-ty.html">Bán dưới 1 tỷ</a><a href="../lien-he.html">Liên hệ</a></nav>
+  <button type="button" class="theme" id="theme">Chế độ tối</button>
+</div></footer>
+<script src="../site.js"></script>
+</body></html>

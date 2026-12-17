@@ -2,4 +2,3 @@ User-agent: *
 Allow: /
 
 Sitemap: https://sencaworks.com/sitemap.xml
-Sitemap: https://sencaworks.com/sitemap-camnang.xml
